@@ -2,20 +2,37 @@ import { useState } from 'react'
 
 const App = () => {
   const [persons, setPersons] = useState([
-    { name: 'Arto Hellas' },
-    { name: 'Ada Lovelace' }
+    { name: 'Arto Hellas', number: '040-1234567' }
   ])
   const [newName, setNewName] = useState('')
+  const [newNumber, setNewNumber] = useState('')
 
   const addPerson = (event) => {
     event.preventDefault()
-    const personObject = { name: newName }
-    setPersons(persons.concat(personObject))
-    setNewName('')
+
+    const nameExists = persons.some(
+      (person) => person.name.toLowerCase() === newName.toLowerCase()
+    )
+
+    if (nameExists) {
+      alert(`${newName} is already added to phonebook`)
+    } else {
+      const personObject = {
+        name: newName,
+        number: newNumber
+      }
+      setPersons(persons.concat(personObject))
+      setNewName('')
+      setNewNumber('')
+    }
   }
 
   const handleNameChange = (event) => {
     setNewName(event.target.value)
+  }
+
+  const handleNumberChange = (event) => {
+    setNewNumber(event.target.value)
   }
 
   return (
@@ -34,7 +51,7 @@ const App = () => {
           backgroundColor: '#ffe4ec',
           padding: '15px',
           borderRadius: '10px',
-          width: '300px',
+          width: '320px',
           margin: '0 auto',
           boxShadow: '0 2px 6px rgba(0,0,0,0.1)'
         }}
@@ -52,6 +69,21 @@ const App = () => {
             }}
           />
         </div>
+
+        <div style={{ marginBottom: '10px' }}>
+          number:{' '}
+          <input
+            value={newNumber}
+            onChange={handleNumberChange}
+            style={{
+              padding: '6px',
+              borderRadius: '5px',
+              border: '1px solid #d63384',
+              width: '100%'
+            }}
+          />
+        </div>
+
         <div style={{ textAlign: 'center' }}>
           <button
             type="submit"
@@ -79,10 +111,10 @@ const App = () => {
               margin: '6px auto',
               padding: '8px',
               borderRadius: '5px',
-              width: '200px'
+              width: '240px'
             }}
           >
-            {person.name}
+            {person.name} {person.number}
           </li>
         ))}
       </ul>
@@ -91,4 +123,3 @@ const App = () => {
 }
 
 export default App
-
